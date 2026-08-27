@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+    <title>Desk Pet</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main id="app">
+        <section class="pet-stage" id="petStage">
+            <div class="status-chip" id="statusChip">OFFLINE COMPANION</div>
+            <div class="pet-wrap" id="petWrap"><img src="../assets/pet.svg" alt="Desk Pet" id="pet"></div>
+            <div class="shadow"></div>
+            <div class="speech" id="speech" hidden><button class="close-small" id="closeSpeech"
+                    aria-label="Close">×</button><span id="speechText"></span>
+                <div class="speech-actions" id="speechActions"></div>
+            </div>
+        </section>
+        <section class="panel" id="chatPanel" hidden>
+            <header><strong>Little check-in</strong><button class="icon-btn" data-close="chatPanel"
+                    aria-label="Close chat">×</button></header>
+            <div class="messages" id="messages"></div>
+            <form id="chatForm"><input id="chatInput" placeholder="Say something..." autocomplete="off"><button
+                    class="send" aria-label="Send">➜</button></form>
+        </section>
+        <section class="panel" id="tasksPanel" hidden>
+            <header><strong>Today at a glance</strong><button class="icon-btn" data-close="tasksPanel"
+                    aria-label="Close tasks">×</button></header>
+            <div class="task-list" id="taskList"></div>
+        </section>
+        <section class="panel settings" id="settingsPanel" hidden>
+            <header><strong>Desk Pet settings</strong><button class="icon-btn" data-close="settingsPanel"
+                    aria-label="Close settings">×</button></header>
+            <div class="settings-scroll"><label class="toggle-row">Friday timesheet <input type="checkbox"
+                        data-setting="timesheetEnabled"><span></span></label><label class="toggle-row">Daily TruTime
+                    <input type="checkbox" data-setting="trutimeEnabled"><span></span></label><label
+                    class="toggle-row">2-hour study goal <input type="checkbox"
+                        data-setting="studyEnabled"><span></span></label>
+                <div class="setting-grid"><label>Morning TruTime<input type="time"
+                            data-setting="trutimeMorning"></label><label>Evening TruTime<input type="time"
+                            data-setting="trutimeEvening"></label><label>Study visit<input type="time"
+                            data-setting="studyTime"></label><label>Visit frequency<select
+                            data-setting="visitFrequency">
+                            <option value="5">5 min</option>
+                            <option value="10">10 min</option>
+                            <option value="15">15 min</option>
+                            <option value="30">30 min</option>
+                            <option value="60">1 hour</option>
+                        </select></label></div><label class="range">Pet size <output></output><input type="range"
+                        min=".75" max="1.35" step=".05" data-setting="petScale"></label><label class="range">Animation
+                    speed <output></output><input type="range" min=".5" max="1.8" step=".1"
+                        data-setting="animationSpeed"></label><label class="toggle-row">Launch on startup <input
+                        type="checkbox" data-setting="startup"><span></span></label><label class="toggle-row">Always on
+                    top <input type="checkbox" data-setting="alwaysOnTop"><span></span></label><label
+                    class="toggle-row">Sound <input type="checkbox" data-setting="sound"><span></span></label>
+                <div class="settings-footer"><span>Basic chat is offline by design.</span><button class="save-btn"
+                        id="saveSettings">Save settings</button></div>
+            </div>
+        </section>
+    </main>
+    <script src="renderer.js"></script>
+</body>
+
+</html>

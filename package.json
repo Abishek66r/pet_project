@@ -1,0 +1,26 @@
+{
+  "name": "desktop-pet",
+  "version": "1.0.0",
+  "description": "An offline-first desktop office companion for Windows and macOS.",
+  "main": "main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win portable",
+    "build:mac": "electron-builder --mac dmg"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.officedeskpet.companion",
+    "productName": "Desk Pet",
+    "asar": true,
+    "files": ["main/**/*", "renderer/**/*", "assets/**/*", "config/**/*", "package.json"],
+    "win": { "target": [{ "target": "portable", "arch": ["x64"] }] },
+    "mac": { "category": "public.app-category.productivity", "target": "dmg" },
+    "portable": { "artifactName": "Desk-Pet-${version}-portable.exe" }
+  }
+}
